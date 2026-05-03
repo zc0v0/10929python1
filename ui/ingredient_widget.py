@@ -48,7 +48,7 @@ class IngredientWidget(QFrame):
         self.name_label = QLabel(self.ingredient.name)
         self.name_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 17px;
+                font-size: 19px;
                 font-weight: bold;
                 color: {COLORS['text']};
             }}
@@ -66,7 +66,7 @@ class IngredientWidget(QFrame):
         self.desc_label = QLabel(self.ingredient.description)
         self.desc_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 12px;
+                font-size: 14px;
                 color: {COLORS['text_dim']};
             }}
         """)
@@ -79,7 +79,7 @@ class IngredientWidget(QFrame):
         self.count_label = QLabel()
         self.count_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 13px;
+                font-size: 15px;
                 font-weight: bold;
                 color: {COLORS['accent_light']};
             }}
@@ -89,7 +89,7 @@ class IngredientWidget(QFrame):
         hint_label = QLabel("✨ 点击或拖拽添加")
         hint_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 11px;
+                font-size: 13px;
                 color: {COLORS['text_dim']};
             }}
         """)
@@ -126,11 +126,11 @@ class IngredientWidget(QFrame):
         bg = bg_map.get(self.ingredient.rarity, COLORS['bg_light'])
         return f"""
             QLabel {{
-                font-size: 11px;
+                font-size: 13px;
                 font-weight: bold;
                 color: {color};
                 background-color: {bg};
-                padding: 4px 10px;
+                padding: 5px 12px;
                 border-radius: 6px;
             }}
         """

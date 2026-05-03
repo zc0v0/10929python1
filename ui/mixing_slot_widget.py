@@ -43,7 +43,7 @@ class MixingSlotWidget(QFrame):
         self.name_label.setAlignment(Qt.AlignCenter)
         self.name_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 12px;
+                font-size: 14px;
                 color: {COLORS['text_dim']};
             }}
         """)
@@ -76,7 +76,7 @@ class MixingSlotWidget(QFrame):
             self.name_label.setText(ingredient.name)
             self.name_label.setStyleSheet(f"""
                 QLabel {{
-                    font-size: 12px;
+                    font-size: 14px;
                     color: {COLORS['text']};
                     font-weight: bold;
                 }}
@@ -87,7 +87,7 @@ class MixingSlotWidget(QFrame):
             self.name_label.setText("空槽位")
             self.name_label.setStyleSheet(f"""
                 QLabel {{
-                    font-size: 12px;
+                    font-size: 14px;
                     color: {COLORS['text_dim']};
                 }}
             """)

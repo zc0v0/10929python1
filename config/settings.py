@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 
 APP_NAME = "香水调配师"
-WINDOW_WIDTH = 1400
-WINDOW_HEIGHT = 950
+WINDOW_WIDTH = 1600
+WINDOW_HEIGHT = 1050
 
 # 香料配置
 INGREDIENTS = [

@@ -59,8 +59,8 @@ class MainWindow(QMainWindow):
                 background-color: {COLORS['accent']};
                 border: none;
                 border-radius: 12px;
-                padding: 14px 28px;
-                font-size: 15px;
+                padding: 16px 32px;
+                font-size: 17px;
                 font-weight: bold;
                 color: {COLORS['bg_dark']};
             }}
@@ -132,13 +132,13 @@ class MainWindow(QMainWindow):
         header_layout.setContentsMargins(25, 12, 25, 12)
         
         title_icon = QLabel("🫧")
-        title_icon.setStyleSheet("font-size: 32px;")
+        title_icon.setStyleSheet("font-size: 38px;")
         header_layout.addWidget(title_icon)
         
         title_label = QLabel("香水调配师")
         title_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 26px;
+                font-size: 30px;
                 font-weight: bold;
                 color: {COLORS['accent_light']};
             }}
@@ -150,7 +150,7 @@ class MainWindow(QMainWindow):
         subtitle = QLabel("香氛艺术工作室")
         subtitle.setStyleSheet(f"""
             QLabel {{
-                font-size: 14px;
+                font-size: 16px;
                 color: {COLORS['text_dim']};
             }}
         """)
@@ -175,14 +175,14 @@ class MainWindow(QMainWindow):
         header_layout.addSpacing(25)
         
         reset_btn = QPushButton("🔄 重置")
-        reset_btn.setFixedWidth(110)
+        reset_btn.setFixedWidth(120)
         reset_btn.setStyleSheet(f"""
             QPushButton {{
                 background-color: {COLORS['bg_light']};
                 color: {COLORS['text']};
                 border: 1px solid {COLORS['border_subtle']};
-                font-size: 14px;
-                padding: 10px 20px;
+                font-size: 15px;
+                padding: 12px 22px;
             }}
             QPushButton:hover {{
                 background-color: {COLORS['accent_rose']};
@@ -205,13 +205,13 @@ class MainWindow(QMainWindow):
         """)
         
         layout = QVBoxLayout(frame)
-        layout.setContentsMargins(15, 8, 15, 8)
-        layout.setSpacing(2)
+        layout.setContentsMargins(18, 10, 18, 10)
+        layout.setSpacing(4)
         
         title_label = QLabel(title)
         title_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 11px;
+                font-size: 13px;
                 color: {COLORS['text_dim']};
             }}
         """)
@@ -220,7 +220,7 @@ class MainWindow(QMainWindow):
         value_label = QLabel("0")
         value_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 18px;
+                font-size: 22px;
                 font-weight: bold;
                 color: {COLORS['accent_light']};
             }}
@@ -247,13 +247,13 @@ class MainWindow(QMainWindow):
         header_layout.setSpacing(8)
         
         title_icon = QLabel("🧪")
-        title_icon.setStyleSheet("font-size: 22px;")
+        title_icon.setStyleSheet("font-size: 26px;")
         header_layout.addWidget(title_icon)
         
         title_label = QLabel("香料库存")
         title_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 20px;
+                font-size: 22px;
                 font-weight: bold;
                 color: {COLORS['accent_light']};
             }}
@@ -267,7 +267,7 @@ class MainWindow(QMainWindow):
         hint_label = QLabel("✨ 点击或拖拽香料到调配台")
         hint_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 13px;
+                font-size: 15px;
                 color: {COLORS['text_dim']};
                 padding-left: 5px;
             }}
@@ -316,14 +316,14 @@ class MainWindow(QMainWindow):
         title_layout.setAlignment(Qt.AlignCenter)
         
         title_icon = QLabel("⚗️")
-        title_icon.setStyleSheet("font-size: 28px;")
+        title_icon.setStyleSheet("font-size: 34px;")
         title_layout.addWidget(title_icon)
         
         title_label = QLabel("调配台")
         title_label.setAlignment(Qt.AlignCenter)
         title_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 24px;
+                font-size: 28px;
                 font-weight: bold;
                 color: {COLORS['accent_light']};
             }}
@@ -336,7 +336,7 @@ class MainWindow(QMainWindow):
         description_label.setAlignment(Qt.AlignCenter)
         description_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 14px;
+                font-size: 16px;
                 color: {COLORS['text_dim']};
             }}
         """)
@@ -370,14 +370,14 @@ class MainWindow(QMainWindow):
         buttons_layout.setSpacing(20)
         
         self.clear_btn = QPushButton("🗑️  清空槽位")
-        self.clear_btn.setMinimumWidth(140)
+        self.clear_btn.setMinimumWidth(150)
         self.clear_btn.setStyleSheet(f"""
             QPushButton {{
                 background-color: {COLORS['bg_light']};
                 color: {COLORS['text']};
                 border: 2px solid {COLORS['border_subtle']};
-                font-size: 15px;
-                padding: 14px 24px;
+                font-size: 17px;
+                padding: 16px 28px;
             }}
             QPushButton:hover {{
                 background-color: {COLORS['accent_rose']};
@@ -391,14 +391,14 @@ class MainWindow(QMainWindow):
         buttons_layout.addStretch()
         
         self.mix_btn = QPushButton("✨  调配香水")
-        self.mix_btn.setMinimumWidth(180)
+        self.mix_btn.setMinimumWidth(190)
         self.mix_btn.setStyleSheet(f"""
             QPushButton {{
                 background-color: {COLORS['success']};
                 color: {COLORS['bg_dark']};
-                font-size: 17px;
+                font-size: 19px;
                 font-weight: bold;
-                padding: 16px 35px;
+                padding: 18px 40px;
                 border-radius: 14px;
             }}
             QPushButton:hover {{
@@ -450,7 +450,7 @@ class MainWindow(QMainWindow):
         preview_title = QLabel("🎨 调配预览")
         preview_title.setStyleSheet(f"""
             QLabel {{
-                font-size: 18px;
+                font-size: 20px;
                 font-weight: bold;
                 color: {COLORS['accent_light']};
             }}
@@ -460,7 +460,7 @@ class MainWindow(QMainWindow):
         self.preview_ingredients = QLabel("当前香料: 无")
         self.preview_ingredients.setStyleSheet(f"""
             QLabel {{
-                font-size: 14px;
+                font-size: 16px;
                 color: {COLORS['text_dim']};
             }}
         """)
@@ -469,7 +469,7 @@ class MainWindow(QMainWindow):
         self.preview_hint = QLabel("添加香料后可以预览调配效果")
         self.preview_hint.setStyleSheet(f"""
             QLabel {{
-                font-size: 12px;
+                font-size: 14px;
                 color: {COLORS['text_dim']};
             }}
         """)
@@ -495,11 +495,11 @@ class MainWindow(QMainWindow):
                 border-radius: 12px;
             }}
         """)
-        tab_header.setFixedHeight(55)
+        tab_header.setFixedHeight(60)
         
         tab_layout = QHBoxLayout(tab_header)
-        tab_layout.setContentsMargins(10, 8, 10, 8)
-        tab_layout.setSpacing(10)
+        tab_layout.setContentsMargins(12, 10, 12, 10)
+        tab_layout.setSpacing(12)
         
         self.recipes_tab_btn = QPushButton("📖 配方")
         self.recipes_tab_btn.setCheckable(True)
@@ -511,8 +511,8 @@ class MainWindow(QMainWindow):
                 color: {COLORS['text_dim']};
                 border: none;
                 border-radius: 8px;
-                padding: 10px 20px;
-                font-size: 15px;
+                padding: 12px 24px;
+                font-size: 17px;
                 font-weight: bold;
             }}
             QPushButton:checked {{
@@ -536,8 +536,8 @@ class MainWindow(QMainWindow):
                 color: {COLORS['text_dim']};
                 border: none;
                 border-radius: 8px;
-                padding: 10px 20px;
-                font-size: 15px;
+                padding: 12px 24px;
+                font-size: 17px;
                 font-weight: bold;
             }}
             QPushButton:checked {{
@@ -607,16 +607,16 @@ class MainWindow(QMainWindow):
         frame.setCursor(Qt.PointingHandCursor)
         
         layout = QVBoxLayout(frame)
-        layout.setContentsMargins(15, 12, 15, 12)
-        layout.setSpacing(8)
+        layout.setContentsMargins(18, 15, 18, 15)
+        layout.setSpacing(10)
         
         name_layout = QHBoxLayout()
-        name_layout.setSpacing(8)
+        name_layout.setSpacing(10)
         
         name_label = QLabel(recipe.name)
         name_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 16px;
+                font-size: 18px;
                 font-weight: bold;
                 color: {COLORS['text']};
             }}
@@ -628,11 +628,11 @@ class MainWindow(QMainWindow):
         score_label = QLabel(f"⭐ {recipe.score}分")
         score_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 13px;
+                font-size: 15px;
                 font-weight: bold;
                 color: {COLORS['warning']};
                 background-color: {COLORS['bg_light']};
-                padding: 4px 10px;
+                padding: 5px 12px;
                 border-radius: 6px;
             }}
         """)
@@ -643,7 +643,7 @@ class MainWindow(QMainWindow):
         desc_label = QLabel(recipe.description)
         desc_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 12px;
+                font-size: 14px;
                 color: {COLORS['text_dim']};
             }}
         """)
@@ -661,10 +661,10 @@ class MainWindow(QMainWindow):
         ingredients_label = QLabel(ingredients_text)
         ingredients_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 12px;
+                font-size: 14px;
                 color: {COLORS['accent_light']};
                 background-color: {COLORS['bg_light']};
-                padding: 8px 12px;
+                padding: 10px 14px;
                 border-radius: 8px;
             }}
         """)

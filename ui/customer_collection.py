@@ -29,7 +29,7 @@ class CustomerCollectionWidget(QWidget):
         info_label = QLabel("制作香水来解锁更多顾客！")
         info_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 12px;
+                font-size: 14px;
                 color: {COLORS['text_dim']};
                 padding: 5px;
             }}
@@ -75,30 +75,30 @@ class CustomerCard(QFrame):
         super().__init__(parent)
         
         self.customer = customer
-        self.setMinimumHeight(120)
+        self.setMinimumHeight(130)
         self.setCursor(Qt.PointingHandCursor)
         
         self._setup_ui()
     
     def _setup_ui(self):
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(12, 10, 12, 10)
-        layout.setSpacing(8)
+        layout.setContentsMargins(15, 12, 15, 12)
+        layout.setSpacing(10)
         
         top_layout = QHBoxLayout()
-        top_layout.setSpacing(12)
+        top_layout.setSpacing(15)
         
         self.icon_label = CustomerIconLabel(self.customer, self)
-        self.icon_label.setFixedSize(50, 50)
+        self.icon_label.setFixedSize(55, 55)
         top_layout.addWidget(self.icon_label)
         
         info_layout = QVBoxLayout()
-        info_layout.setSpacing(3)
+        info_layout.setSpacing(5)
         
         self.name_label = QLabel()
         self.name_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 14px;
+                font-size: 16px;
                 font-weight: bold;
             }}
         """)
@@ -107,7 +107,7 @@ class CustomerCard(QFrame):
         self.title_label = QLabel()
         self.title_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 11px;
+                font-size: 13px;
             }}
         """)
         info_layout.addWidget(self.title_label)
@@ -119,9 +119,9 @@ class CustomerCard(QFrame):
         self.status_label = QLabel()
         self.status_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 10px;
-                padding: 3px 8px;
-                border-radius: 4px;
+                font-size: 12px;
+                padding: 4px 10px;
+                border-radius: 6px;
             }}
         """)
         layout.addWidget(self.status_label)
@@ -133,7 +133,7 @@ class CustomerCard(QFrame):
             self.name_label.setText(self.customer.name)
             self.name_label.setStyleSheet(f"""
                 QLabel {{
-                    font-size: 14px;
+                    font-size: 16px;
                     font-weight: bold;
                     color: {COLORS['text']};
                 }}
@@ -142,7 +142,7 @@ class CustomerCard(QFrame):
             self.title_label.setText(self.customer.title)
             self.title_label.setStyleSheet(f"""
                 QLabel {{
-                    font-size: 11px;
+                    font-size: 13px;
                     color: {COLORS['accent_light']};
                 }}
             """)
@@ -150,9 +150,9 @@ class CustomerCard(QFrame):
             self.status_label.setText("✓ 已解锁")
             self.status_label.setStyleSheet(f"""
                 QLabel {{
-                    font-size: 10px;
-                    padding: 3px 8px;
-                    border-radius: 4px;
+                    font-size: 12px;
+                    padding: 4px 10px;
+                    border-radius: 6px;
                     background-color: {COLORS['success']};
                     color: white;
                 }}
@@ -172,7 +172,7 @@ class CustomerCard(QFrame):
             self.name_label.setText("???")
             self.name_label.setStyleSheet(f"""
                 QLabel {{
-                    font-size: 14px;
+                    font-size: 16px;
                     font-weight: bold;
                     color: {COLORS['text_dim']};
                 }}
@@ -181,7 +181,7 @@ class CustomerCard(QFrame):
             self.title_label.setText("神秘顾客")
             self.title_label.setStyleSheet(f"""
                 QLabel {{
-                    font-size: 11px;
+                    font-size: 13px;
                     color: {COLORS['text_dim']};
                 }}
             """)
@@ -189,9 +189,9 @@ class CustomerCard(QFrame):
             self.status_label.setText(f"需要 {self.customer.unlock_score} 分解锁")
             self.status_label.setStyleSheet(f"""
                 QLabel {{
-                    font-size: 10px;
-                    padding: 3px 8px;
-                    border-radius: 4px;
+                    font-size: 12px;
+                    padding: 4px 10px;
+                    border-radius: 6px;
                     background-color: {COLORS['bg_medium']};
                     color: {COLORS['text_dim']};
                 }}

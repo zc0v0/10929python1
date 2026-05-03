@@ -59,7 +59,7 @@ class ResultDialog(QDialog):
         self.name_label = QLabel(self.result.name)
         self.name_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 28px;
+                font-size: 32px;
                 font-weight: bold;
                 color: {self._get_grade_color()};
             }}
@@ -69,7 +69,7 @@ class ResultDialog(QDialog):
         self.grade_label = QLabel(f"「{self.result.grade}」")
         self.grade_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 20px;
+                font-size: 24px;
                 font-weight: bold;
                 color: {self._get_grade_color()};
             }}
@@ -82,7 +82,7 @@ class ResultDialog(QDialog):
         score_label = QLabel("评分:")
         score_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 16px;
+                font-size: 18px;
                 color: {COLORS['text_dim']};
             }}
         """)
@@ -91,7 +91,7 @@ class ResultDialog(QDialog):
         self.score_value_label = QLabel(str(self.result.score))
         self.score_value_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 24px;
+                font-size: 28px;
                 font-weight: bold;
                 color: {self._get_grade_color()};
             }}
@@ -101,7 +101,7 @@ class ResultDialog(QDialog):
         max_label = QLabel("/ 100")
         max_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 16px;
+                font-size: 18px;
                 color: {COLORS['text_dim']};
             }}
         """)
@@ -127,7 +127,7 @@ class ResultDialog(QDialog):
         self.desc_label = QLabel(self.result.description)
         self.desc_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 14px;
+                font-size: 16px;
                 color: {COLORS['text']};
                 padding: 5px;
             }}
@@ -148,14 +148,14 @@ class ResultDialog(QDialog):
         buttons_layout.setSpacing(15)
         
         self.ok_btn = QPushButton("✨ 太棒了！")
-        self.ok_btn.setMinimumHeight(50)
+        self.ok_btn.setMinimumHeight(55)
         self.ok_btn.setStyleSheet(f"""
             QPushButton {{
                 background-color: {self._get_grade_color()};
                 border: none;
-                border-radius: 10px;
-                padding: 12px 30px;
-                font-size: 16px;
+                border-radius: 12px;
+                padding: 14px 35px;
+                font-size: 18px;
                 font-weight: bold;
                 color: white;
             }}
@@ -181,13 +181,13 @@ class ResultDialog(QDialog):
         """)
         
         layout = QVBoxLayout(frame)
-        layout.setContentsMargins(15, 15, 15, 15)
-        layout.setSpacing(10)
+        layout.setContentsMargins(18, 18, 18, 18)
+        layout.setSpacing(12)
         
         unlock_title = QLabel("🎉 解锁新顾客！")
         unlock_title.setStyleSheet(f"""
             QLabel {{
-                font-size: 18px;
+                font-size: 20px;
                 font-weight: bold;
                 color: {COLORS['success']};
             }}
@@ -200,7 +200,7 @@ class ResultDialog(QDialog):
         customer_info = QLabel(f"{customer.icon} {customer.name} - {customer.title}")
         customer_info.setStyleSheet(f"""
             QLabel {{
-                font-size: 16px;
+                font-size: 18px;
                 font-weight: bold;
                 color: {COLORS['text']};
             }}
@@ -211,7 +211,7 @@ class ResultDialog(QDialog):
         dialogue_label = QLabel(f'"{customer.dialogue}"')
         dialogue_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 13px;
+                font-size: 15px;
                 color: {COLORS['text_dim']};
                 font-style: italic;
             }}
@@ -233,13 +233,13 @@ class ResultDialog(QDialog):
         """)
         
         layout = QVBoxLayout(frame)
-        layout.setContentsMargins(15, 15, 15, 15)
-        layout.setSpacing(8)
+        layout.setContentsMargins(18, 18, 18, 18)
+        layout.setSpacing(10)
         
         recipe_title = QLabel("📖 配方匹配成功！")
         recipe_title.setStyleSheet(f"""
             QLabel {{
-                font-size: 16px;
+                font-size: 18px;
                 font-weight: bold;
                 color: {COLORS['accent_light']};
             }}
@@ -259,7 +259,7 @@ class ResultDialog(QDialog):
         ingredients_label = QLabel(ingredients_text)
         ingredients_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 12px;
+                font-size: 14px;
                 color: {COLORS['text_dim']};
             }}
         """)

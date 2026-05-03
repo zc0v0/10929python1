@@ -62,7 +62,7 @@ class EffectsWidget(QWidget):
         
         self.timer = QTimer(self)
         self.timer.timeout.connect(self._update_effects)
-        self.timer.start(16)
+        self.timer.start(10)
         
         self.setAttribute(Qt.WA_TransparentForMouseEvents)
         self.setAttribute(Qt.WA_TranslucentBackground)
