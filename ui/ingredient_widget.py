@@ -23,8 +23,8 @@ class IngredientWidget(QFrame):
         self.ingredient = ingredient
         self.game_manager = GameManager()
         
-        self.setMinimumHeight(90)
-        self.setMaximumHeight(110)
+        self.setMinimumHeight(100)
+        self.setMaximumHeight(120)
         self.setCursor(Qt.PointingHandCursor)
         
         self._setup_ui()
@@ -32,23 +32,23 @@ class IngredientWidget(QFrame):
     
     def _setup_ui(self):
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(12, 10, 12, 10)
-        layout.setSpacing(15)
+        layout.setContentsMargins(15, 12, 15, 12)
+        layout.setSpacing(18)
         
         self.bottle_label = BottleLabel(self.ingredient.color, self)
-        self.bottle_label.setFixedSize(60, 70)
+        self.bottle_label.setFixedSize(70, 80)
         layout.addWidget(self.bottle_label)
         
         info_layout = QVBoxLayout()
-        info_layout.setSpacing(4)
+        info_layout.setSpacing(6)
         
         name_layout = QHBoxLayout()
-        name_layout.setSpacing(8)
+        name_layout.setSpacing(10)
         
         self.name_label = QLabel(self.ingredient.name)
         self.name_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 16px;
+                font-size: 17px;
                 font-weight: bold;
                 color: {COLORS['text']};
             }}
@@ -66,7 +66,7 @@ class IngredientWidget(QFrame):
         self.desc_label = QLabel(self.ingredient.description)
         self.desc_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 11px;
+                font-size: 12px;
                 color: {COLORS['text_dim']};
             }}
         """)
@@ -74,22 +74,22 @@ class IngredientWidget(QFrame):
         info_layout.addWidget(self.desc_label)
         
         count_layout = QHBoxLayout()
-        count_layout.setSpacing(10)
+        count_layout.setSpacing(12)
         
         self.count_label = QLabel()
         self.count_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 12px;
+                font-size: 13px;
                 font-weight: bold;
-                color: {COLORS['warning']};
+                color: {COLORS['accent_light']};
             }}
         """)
         count_layout.addWidget(self.count_label)
         
-        hint_label = QLabel("点击或拖拽添加")
+        hint_label = QLabel("✨ 点击或拖拽添加")
         hint_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 10px;
+                font-size: 11px;
                 color: {COLORS['text_dim']};
             }}
         """)
@@ -117,15 +117,21 @@ class IngredientWidget(QFrame):
             "uncommon": COLORS['warning'],
             "rare": COLORS['accent_light']
         }
+        bg_map = {
+            "common": COLORS['bg_light'],
+            "uncommon": f"{COLORS['warning']}30",
+            "rare": f"{COLORS['accent_light']}40"
+        }
         color = color_map.get(self.ingredient.rarity, COLORS['text_dim'])
+        bg = bg_map.get(self.ingredient.rarity, COLORS['bg_light'])
         return f"""
             QLabel {{
-                font-size: 10px;
+                font-size: 11px;
                 font-weight: bold;
                 color: {color};
-                background-color: {COLORS['bg_light']};
-                padding: 2px 8px;
-                border-radius: 4px;
+                background-color: {bg};
+                padding: 4px 10px;
+                border-radius: 6px;
             }}
         """
     
@@ -133,12 +139,12 @@ class IngredientWidget(QFrame):
         self.setStyleSheet(f"""
             QFrame {{
                 background-color: {COLORS['bg_light']};
-                border: 2px solid transparent;
-                border-radius: 12px;
+                border: 1px solid {COLORS['border_subtle']};
+                border-radius: 14px;
             }}
             QFrame:hover {{
-                border: 2px solid {COLORS['accent']};
-                background-color: {COLORS['bg_medium']};
+                background-color: {COLORS['card_bg']};
+                border: 1px solid {COLORS['accent']};
             }}
         """)
     
@@ -150,12 +156,12 @@ class IngredientWidget(QFrame):
             self.setStyleSheet(f"""
                 QFrame {{
                     background-color: {COLORS['bg_light']};
-                    border: 2px solid transparent;
-                    border-radius: 12px;
-                    opacity: 0.5;
+                    border: 1px solid {COLORS['border_subtle']};
+                    border-radius: 14px;
                 }}
             """)
             self.setCursor(Qt.ForbiddenCursor)
+            self.setGraphicsEffect(None)
         else:
             self._update_style()
             self.setCursor(Qt.PointingHandCursor)

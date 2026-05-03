@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 
 APP_NAME = "香水调配师"
-WINDOW_WIDTH = 1200
-WINDOW_HEIGHT = 800
+WINDOW_WIDTH = 1400
+WINDOW_HEIGHT = 950
 
 # 香料配置
 INGREDIENTS = [
@@ -194,16 +194,19 @@ SCORE_PERFECT = 95
 SCORE_GOOD = 80
 SCORE_OK = 60
 
-# 颜色配置
+# 颜色配置 - 温暖优雅的香氛主题
 COLORS = {
-    "bg_dark": "#1a1a2e",
-    "bg_medium": "#16213e",
-    "bg_light": "#0f3460",
-    "accent": "#e94560",
-    "accent_light": "#ff6b8a",
-    "text": "#ffffff",
-    "text_dim": "#a0a0a0",
-    "success": "#4ade80",
-    "warning": "#fbbf24",
-    "error": "#ef4444"
+    "bg_dark": "#2d2328",
+    "bg_medium": "#3a2f34",
+    "bg_light": "#473a40",
+    "accent": "#d4a574",
+    "accent_light": "#e8c49a",
+    "accent_rose": "#c9a0a2",
+    "text": "#f5f0e8",
+    "text_dim": "#b8a898",
+    "success": "#9dc08b",
+    "warning": "#e5c07b",
+    "error": "#e06c75",
+    "card_bg": "#4a3f44",
+    "border_subtle": "#5c4d54"
 }

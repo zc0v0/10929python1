@@ -43,23 +43,26 @@ class MainWindow(QMainWindow):
                 background-color: transparent;
             }}
             QScrollBar:vertical {{
-                background-color: {COLORS['bg_medium']};
-                width: 8px;
-                border-radius: 4px;
+                background-color: {COLORS['bg_light']};
+                width: 10px;
+                border-radius: 5px;
             }}
             QScrollBar::handle:vertical {{
                 background-color: {COLORS['accent']};
-                border-radius: 4px;
-                min-height: 20px;
+                border-radius: 5px;
+                min-height: 30px;
+            }}
+            QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{
+                height: 0px;
             }}
             QPushButton {{
                 background-color: {COLORS['accent']};
                 border: none;
-                border-radius: 8px;
-                padding: 12px 24px;
-                font-size: 14px;
+                border-radius: 12px;
+                padding: 14px 28px;
+                font-size: 15px;
                 font-weight: bold;
-                color: white;
+                color: {COLORS['bg_dark']};
             }}
             QPushButton:hover {{
                 background-color: {COLORS['accent_light']};
@@ -69,12 +72,13 @@ class MainWindow(QMainWindow):
             }}
             QPushButton:disabled {{
                 background-color: {COLORS['text_dim']};
+                color: {COLORS['bg_medium']};
             }}
             QLabel {{
                 color: {COLORS['text']};
             }}
             QFrame {{
-                border-radius: 12px;
+                border-radius: 16px;
             }}
         """)
         
@@ -82,12 +86,20 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(central_widget)
         
         main_layout = QVBoxLayout(central_widget)
-        main_layout.setContentsMargins(0, 0, 0, 0)
-        main_layout.setSpacing(0)
+        main_layout.setContentsMargins(20, 15, 20, 20)
+        main_layout.setSpacing(15)
         
         self._create_header(main_layout)
         
         content_splitter = QSplitter(Qt.Horizontal)
+        content_splitter.setStyleSheet(f"""
+            QSplitter::handle {{
+                background-color: {COLORS['bg_light']};
+                width: 3px;
+                margin: 10px;
+                border-radius: 2px;
+            }}
+        """)
         
         left_panel = self._create_ingredients_panel()
         content_splitter.addWidget(left_panel)
@@ -98,9 +110,9 @@ class MainWindow(QMainWindow):
         right_panel = self._create_right_panel()
         content_splitter.addWidget(right_panel)
         
-        content_splitter.setSizes([300, 500, 400])
+        content_splitter.setSizes([380, 550, 420])
         
-        main_layout.addWidget(content_splitter)
+        main_layout.addWidget(content_splitter, stretch=1)
         
         self.effects_widget = EffectsWidget(self)
         self.effects_widget.setAttribute(Qt.WA_TransparentForMouseEvents)
@@ -111,19 +123,137 @@ class MainWindow(QMainWindow):
         header_frame.setStyleSheet(f"""
             QFrame {{
                 background-color: {COLORS['bg_medium']};
-                border-bottom: 2px solid {COLORS['accent']};
-                border-radius: 0;
+                border-radius: 12px;
             }}
         """)
-        header_frame.setFixedHeight(70)
+        header_frame.setFixedHeight(80)
         
         header_layout = QHBoxLayout(header_frame)
-        header_layout.setContentsMargins(20, 10, 20, 10)
+        header_layout.setContentsMargins(25, 12, 25, 12)
         
-        title_label = QLabel("🫧 香水调配师")
+        title_icon = QLabel("🫧")
+        title_icon.setStyleSheet("font-size: 32px;")
+        header_layout.addWidget(title_icon)
+        
+        title_label = QLabel("香水调配师")
         title_label.setStyleSheet(f"""
             QLabel {{
-                font-size: 24px;
+                font-size: 26px;
+                font-weight: bold;
+                color: {COLORS['accent_light']};
+            }}
+        """)
+        header_layout.addWidget(title_label)
+        
+        header_layout.addSpacing(30)
+        
+        subtitle = QLabel("香氛艺术工作室")
+        subtitle.setStyleSheet(f"""
+            QLabel {{
+                font-size: 14px;
+                color: {COLORS['text_dim']};
+            }}
+        """)
+        header_layout.addWidget(subtitle)
+        
+        header_layout.addStretch()
+        
+        stats_layout = QHBoxLayout()
+        stats_layout.setSpacing(30)
+        
+        score_widget = self._create_stat_widget("⭐ 分数", "score")
+        stats_layout.addWidget(score_widget)
+        
+        perfumes_widget = self._create_stat_widget("🧴 香水", "perfumes")
+        stats_layout.addWidget(perfumes_widget)
+        
+        customers_widget = self._create_stat_widget("👥 顾客", "customers")
+        stats_layout.addWidget(customers_widget)
+        
+        header_layout.addLayout(stats_layout)
+        
+        header_layout.addSpacing(25)
+        
+        reset_btn = QPushButton("🔄 重置")
+        reset_btn.setFixedWidth(110)
+        reset_btn.setStyleSheet(f"""
+            QPushButton {{
+                background-color: {COLORS['bg_light']};
+                color: {COLORS['text']};
+                border: 1px solid {COLORS['border_subtle']};
+                font-size: 14px;
+                padding: 10px 20px;
+            }}
+            QPushButton:hover {{
+                background-color: {COLORS['accent_rose']};
+                border-color: {COLORS['accent_rose']};
+            }}
+        """)
+        reset_btn.clicked.connect(self._on_reset_clicked)
+        header_layout.addWidget(reset_btn)
+        
+        parent_layout.addWidget(header_frame)
+    
+    def _create_stat_widget(self, title: str, stat_type: str):
+        frame = QFrame()
+        frame.setStyleSheet(f"""
+            QFrame {{
+                background-color: {COLORS['bg_light']};
+                border-radius: 10px;
+                padding: 5px;
+            }}
+        """)
+        
+        layout = QVBoxLayout(frame)
+        layout.setContentsMargins(15, 8, 15, 8)
+        layout.setSpacing(2)
+        
+        title_label = QLabel(title)
+        title_label.setStyleSheet(f"""
+            QLabel {{
+                font-size: 11px;
+                color: {COLORS['text_dim']};
+            }}
+        """)
+        layout.addWidget(title_label)
+        
+        value_label = QLabel("0")
+        value_label.setStyleSheet(f"""
+            QLabel {{
+                font-size: 18px;
+                font-weight: bold;
+                color: {COLORS['accent_light']};
+            }}
+        """)
+        layout.addWidget(value_label)
+        
+        if stat_type == "score":
+            self.score_label = value_label
+        elif stat_type == "perfumes":
+            self.perfumes_label = value_label
+        elif stat_type == "customers":
+            self.customers_label = value_label
+        
+        return frame
+    
+    def _create_ingredients_panel(self):
+        panel = QWidget()
+        
+        layout = QVBoxLayout(panel)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(12)
+        
+        header_layout = QHBoxLayout()
+        header_layout.setSpacing(8)
+        
+        title_icon = QLabel("🧪")
+        title_icon.setStyleSheet("font-size: 22px;")
+        header_layout.addWidget(title_icon)
+        
+        title_label = QLabel("香料库存")
+        title_label.setStyleSheet(f"""
+            QLabel {{
+                font-size: 20px;
                 font-weight: bold;
                 color: {COLORS['accent_light']};
             }}
@@ -132,65 +262,15 @@ class MainWindow(QMainWindow):
         
         header_layout.addStretch()
         
-        stats_frame = QFrame()
-        stats_frame.setStyleSheet(f"""
-            QFrame {{
-                background-color: {COLORS['bg_light']};
-                border-radius: 8px;
-            }}
-        """)
-        stats_layout = QHBoxLayout(stats_frame)
-        stats_layout.setContentsMargins(15, 8, 15, 8)
-        stats_layout.setSpacing(20)
+        layout.addLayout(header_layout)
         
-        self.score_label = QLabel("分数: 0")
-        self.score_label.setStyleSheet(f"font-size: 14px; font-weight: bold;")
-        stats_layout.addWidget(self.score_label)
-        
-        self.perfumes_label = QLabel("香水: 0")
-        self.perfumes_label.setStyleSheet(f"font-size: 14px; font-weight: bold;")
-        stats_layout.addWidget(self.perfumes_label)
-        
-        self.customers_label = QLabel("顾客: 0/8")
-        self.customers_label.setStyleSheet(f"font-size: 14px; font-weight: bold;")
-        stats_layout.addWidget(self.customers_label)
-        
-        header_layout.addWidget(stats_frame)
-        
-        header_layout.addSpacing(15)
-        
-        reset_btn = QPushButton("🔄 重置")
-        reset_btn.setFixedWidth(100)
-        reset_btn.clicked.connect(self._on_reset_clicked)
-        header_layout.addWidget(reset_btn)
-        
-        parent_layout.addWidget(header_frame)
-    
-    def _create_ingredients_panel(self):
-        panel = QFrame()
-        panel.setStyleSheet(f"""
-            QFrame {{
-                background-color: {COLORS['bg_medium']};
-                border-radius: 12px;
-            }}
-        """)
-        
-        layout = QVBoxLayout(panel)
-        layout.setContentsMargins(15, 15, 15, 15)
-        layout.setSpacing(10)
-        
-        title_label = QLabel("🧪 香料库存")
-        title_label.setStyleSheet(f"""
-            font-size: 18px;
-            font-weight: bold;
-            color: {COLORS['accent_light']};
-        """)
-        layout.addWidget(title_label)
-        
-        hint_label = QLabel("拖拽香料到混合槽进行调配")
+        hint_label = QLabel("✨ 点击或拖拽香料到调配台")
         hint_label.setStyleSheet(f"""
-            font-size: 12px;
-            color: {COLORS['text_dim']};
+            QLabel {{
+                font-size: 13px;
+                color: {COLORS['text_dim']};
+                padding-left: 5px;
+            }}
         """)
         layout.addWidget(hint_label)
         
@@ -199,9 +279,11 @@ class MainWindow(QMainWindow):
         scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         
         scroll_content = QWidget()
+        scroll_content.setStyleSheet(f"background-color: {COLORS['bg_medium']};")
+        
         scroll_layout = QVBoxLayout(scroll_content)
-        scroll_layout.setContentsMargins(0, 0, 5, 0)
-        scroll_layout.setSpacing(10)
+        scroll_layout.setContentsMargins(10, 10, 10, 10)
+        scroll_layout.setSpacing(12)
         
         ingredients = self.game_manager.get_all_ingredients()
         for ingredient in ingredients:
@@ -221,43 +303,56 @@ class MainWindow(QMainWindow):
         panel = QFrame()
         panel.setStyleSheet(f"""
             QFrame {{
-                background-color: {COLORS['bg_light']};
-                border-radius: 12px;
+                background-color: {COLORS['bg_medium']};
             }}
         """)
         
         layout = QVBoxLayout(panel)
-        layout.setContentsMargins(20, 20, 20, 20)
+        layout.setContentsMargins(25, 25, 25, 25)
         layout.setSpacing(20)
         
-        title_label = QLabel("⚗️ 调配台")
+        title_layout = QHBoxLayout()
+        title_layout.setSpacing(10)
+        title_layout.setAlignment(Qt.AlignCenter)
+        
+        title_icon = QLabel("⚗️")
+        title_icon.setStyleSheet("font-size: 28px;")
+        title_layout.addWidget(title_icon)
+        
+        title_label = QLabel("调配台")
         title_label.setAlignment(Qt.AlignCenter)
         title_label.setStyleSheet(f"""
-            font-size: 20px;
-            font-weight: bold;
-            color: {COLORS['accent_light']};
+            QLabel {{
+                font-size: 24px;
+                font-weight: bold;
+                color: {COLORS['accent_light']};
+            }}
         """)
-        layout.addWidget(title_label)
+        title_layout.addWidget(title_label)
         
-        description_label = QLabel("将香料拖入下方槽位，点击「调配」按钮制作香水")
+        layout.addLayout(title_layout)
+        
+        description_label = QLabel("将香料拖入下方槽位，创造属于你的独特香氛")
         description_label.setAlignment(Qt.AlignCenter)
         description_label.setStyleSheet(f"""
-            font-size: 14px;
-            color: {COLORS['text_dim']};
+            QLabel {{
+                font-size: 14px;
+                color: {COLORS['text_dim']};
+            }}
         """)
         layout.addWidget(description_label)
         
-        slots_frame = QFrame()
-        slots_frame.setStyleSheet(f"""
+        slots_container = QFrame()
+        slots_container.setStyleSheet(f"""
             QFrame {{
-                background-color: {COLORS['bg_medium']};
-                border-radius: 16px;
-                padding: 20px;
+                background-color: {COLORS['bg_light']};
+                border-radius: 20px;
             }}
         """)
         
-        slots_layout = QHBoxLayout(slots_frame)
-        slots_layout.setSpacing(15)
+        slots_layout = QHBoxLayout(slots_container)
+        slots_layout.setContentsMargins(20, 20, 20, 20)
+        slots_layout.setSpacing(20)
         
         for i in range(MAX_MIX_SLOTS):
             slot = MixingSlotWidget(i)
@@ -266,33 +361,52 @@ class MainWindow(QMainWindow):
             self.mixing_slots.append(slot)
             slots_layout.addWidget(slot)
         
-        layout.addWidget(slots_frame)
+        layout.addWidget(slots_container)
         
         self.perfume_preview = self._create_perfume_preview()
         layout.addWidget(self.perfume_preview)
         
         buttons_layout = QHBoxLayout()
-        buttons_layout.setSpacing(15)
+        buttons_layout.setSpacing(20)
         
-        self.clear_btn = QPushButton("🗑️ 清空槽位")
+        self.clear_btn = QPushButton("🗑️  清空槽位")
+        self.clear_btn.setMinimumWidth(140)
+        self.clear_btn.setStyleSheet(f"""
+            QPushButton {{
+                background-color: {COLORS['bg_light']};
+                color: {COLORS['text']};
+                border: 2px solid {COLORS['border_subtle']};
+                font-size: 15px;
+                padding: 14px 24px;
+            }}
+            QPushButton:hover {{
+                background-color: {COLORS['accent_rose']};
+                border-color: {COLORS['accent_rose']};
+                color: {COLORS['bg_dark']};
+            }}
+        """)
         self.clear_btn.clicked.connect(self._on_clear_clicked)
         buttons_layout.addWidget(self.clear_btn)
         
         buttons_layout.addStretch()
         
-        self.mix_btn = QPushButton("✨ 调配香水")
-        self.mix_btn.setMinimumWidth(150)
+        self.mix_btn = QPushButton("✨  调配香水")
+        self.mix_btn.setMinimumWidth(180)
         self.mix_btn.setStyleSheet(f"""
             QPushButton {{
                 background-color: {COLORS['success']};
-                font-size: 16px;
-                padding: 15px 30px;
+                color: {COLORS['bg_dark']};
+                font-size: 17px;
+                font-weight: bold;
+                padding: 16px 35px;
+                border-radius: 14px;
             }}
             QPushButton:hover {{
-                background-color: #22c55e;
+                background-color: #b8d4a8;
             }}
             QPushButton:disabled {{
                 background-color: {COLORS['text_dim']};
+                color: {COLORS['bg_medium']};
             }}
         """)
         self.mix_btn.clicked.connect(self._on_mix_clicked)
@@ -306,54 +420,58 @@ class MainWindow(QMainWindow):
         frame = QFrame()
         frame.setStyleSheet(f"""
             QFrame {{
-                background-color: {COLORS['bg_medium']};
+                background-color: {COLORS['bg_light']};
                 border-radius: 16px;
             }}
         """)
-        frame.setMinimumHeight(120)
+        frame.setMinimumHeight(140)
         
         layout = QHBoxLayout(frame)
-        layout.setContentsMargins(20, 15, 20, 15)
-        layout.setSpacing(20)
+        layout.setContentsMargins(25, 18, 25, 18)
+        layout.setSpacing(25)
         
         self.preview_bottle = QLabel()
-        self.preview_bottle.setFixedSize(80, 90)
-        self.preview_bottle.setStyleSheet(f"""
-            QLabel {{
-                background-color: #333333;
-                border: 3px solid {COLORS['accent']};
-                border-radius: 10px;
-            }}
-        """)
+        self.preview_bottle.setFixedSize(90, 100)
         self.preview_bottle.setAlignment(Qt.AlignCenter)
         self.preview_bottle.setText("🫙")
-        self.preview_bottle.setStyleSheet(self.preview_bottle.styleSheet() + """
-            QLabel { font-size: 40px; }
+        self.preview_bottle.setStyleSheet(f"""
+            QLabel {{
+                background-color: {COLORS['bg_medium']};
+                border: 2px solid {COLORS['accent']};
+                border-radius: 12px;
+                font-size: 45px;
+            }}
         """)
         layout.addWidget(self.preview_bottle)
         
         info_layout = QVBoxLayout()
-        info_layout.setSpacing(5)
+        info_layout.setSpacing(8)
         
-        preview_title = QLabel("调配预览")
+        preview_title = QLabel("🎨 调配预览")
         preview_title.setStyleSheet(f"""
-            font-size: 16px;
-            font-weight: bold;
-            color: {COLORS['accent_light']};
+            QLabel {{
+                font-size: 18px;
+                font-weight: bold;
+                color: {COLORS['accent_light']};
+            }}
         """)
         info_layout.addWidget(preview_title)
         
         self.preview_ingredients = QLabel("当前香料: 无")
         self.preview_ingredients.setStyleSheet(f"""
-            font-size: 13px;
-            color: {COLORS['text_dim']};
+            QLabel {{
+                font-size: 14px;
+                color: {COLORS['text_dim']};
+            }}
         """)
         info_layout.addWidget(self.preview_ingredients)
         
         self.preview_hint = QLabel("添加香料后可以预览调配效果")
         self.preview_hint.setStyleSheet(f"""
-            font-size: 12px;
-            color: {COLORS['text_dim']};
+            QLabel {{
+                font-size: 12px;
+                color: {COLORS['text_dim']};
+            }}
         """)
         info_layout.addWidget(self.preview_hint)
         
@@ -364,57 +482,79 @@ class MainWindow(QMainWindow):
         return frame
     
     def _create_right_panel(self):
-        panel = QFrame()
-        panel.setStyleSheet(f"""
+        panel = QWidget()
+        
+        layout = QVBoxLayout(panel)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(10)
+        
+        tab_header = QFrame()
+        tab_header.setStyleSheet(f"""
             QFrame {{
                 background-color: {COLORS['bg_medium']};
                 border-radius: 12px;
             }}
         """)
+        tab_header.setFixedHeight(55)
         
-        layout = QVBoxLayout(panel)
-        layout.setContentsMargins(0, 0, 0, 0)
-        
-        tab_buttons_layout = QHBoxLayout()
-        tab_buttons_layout.setContentsMargins(15, 10, 15, 0)
-        tab_buttons_layout.setSpacing(5)
+        tab_layout = QHBoxLayout(tab_header)
+        tab_layout.setContentsMargins(10, 8, 10, 8)
+        tab_layout.setSpacing(10)
         
         self.recipes_tab_btn = QPushButton("📖 配方")
         self.recipes_tab_btn.setCheckable(True)
         self.recipes_tab_btn.setChecked(True)
+        self.recipes_tab_btn.setCursor(Qt.PointingHandCursor)
         self.recipes_tab_btn.setStyleSheet(f"""
             QPushButton {{
                 background-color: transparent;
-                border: 2px solid {COLORS['accent']};
-                padding: 8px 16px;
-                font-size: 13px;
+                color: {COLORS['text_dim']};
+                border: none;
+                border-radius: 8px;
+                padding: 10px 20px;
+                font-size: 15px;
+                font-weight: bold;
             }}
             QPushButton:checked {{
                 background-color: {COLORS['accent']};
+                color: {COLORS['bg_dark']};
+            }}
+            QPushButton:hover:!checked {{
+                background-color: {COLORS['bg_light']};
+                color: {COLORS['text']};
             }}
         """)
         self.recipes_tab_btn.clicked.connect(lambda: self._switch_tab(0))
-        tab_buttons_layout.addWidget(self.recipes_tab_btn)
+        tab_layout.addWidget(self.recipes_tab_btn)
         
         self.customers_tab_btn = QPushButton("👥 顾客")
         self.customers_tab_btn.setCheckable(True)
+        self.customers_tab_btn.setCursor(Qt.PointingHandCursor)
         self.customers_tab_btn.setStyleSheet(f"""
             QPushButton {{
                 background-color: transparent;
-                border: 2px solid {COLORS['accent']};
-                padding: 8px 16px;
-                font-size: 13px;
+                color: {COLORS['text_dim']};
+                border: none;
+                border-radius: 8px;
+                padding: 10px 20px;
+                font-size: 15px;
+                font-weight: bold;
             }}
             QPushButton:checked {{
                 background-color: {COLORS['accent']};
+                color: {COLORS['bg_dark']};
+            }}
+            QPushButton:hover:!checked {{
+                background-color: {COLORS['bg_light']};
+                color: {COLORS['text']};
             }}
         """)
         self.customers_tab_btn.clicked.connect(lambda: self._switch_tab(1))
-        tab_buttons_layout.addWidget(self.customers_tab_btn)
+        tab_layout.addWidget(self.customers_tab_btn)
         
-        tab_buttons_layout.addStretch()
+        tab_layout.addStretch()
         
-        layout.addLayout(tab_buttons_layout)
+        layout.addWidget(tab_header)
         
         self.stacked_widget = QStackedWidget()
         
@@ -431,8 +571,8 @@ class MainWindow(QMainWindow):
     def _create_recipes_panel(self):
         panel = QWidget()
         layout = QVBoxLayout(panel)
-        layout.setContentsMargins(15, 10, 15, 15)
-        layout.setSpacing(10)
+        layout.setContentsMargins(5, 10, 5, 10)
+        layout.setSpacing(12)
         
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
@@ -440,8 +580,8 @@ class MainWindow(QMainWindow):
         
         scroll_content = QWidget()
         scroll_layout = QVBoxLayout(scroll_content)
-        scroll_layout.setContentsMargins(0, 0, 5, 0)
-        scroll_layout.setSpacing(10)
+        scroll_layout.setContentsMargins(8, 8, 8, 8)
+        scroll_layout.setSpacing(12)
         
         recipes = self.game_manager.get_all_recipes()
         for recipe in recipes:
@@ -459,53 +599,77 @@ class MainWindow(QMainWindow):
         frame = QFrame()
         frame.setStyleSheet(f"""
             QFrame {{
-                background-color: {COLORS['bg_light']};
-                border-left: 4px solid {recipe.color};
-                border-radius: 8px;
-                padding: 10px;
+                background-color: {COLORS['bg_medium']};
+                border-left: 5px solid {recipe.color};
+                border-radius: 12px;
             }}
         """)
+        frame.setCursor(Qt.PointingHandCursor)
         
         layout = QVBoxLayout(frame)
-        layout.setContentsMargins(10, 8, 10, 8)
-        layout.setSpacing(5)
+        layout.setContentsMargins(15, 12, 15, 12)
+        layout.setSpacing(8)
+        
+        name_layout = QHBoxLayout()
+        name_layout.setSpacing(8)
         
         name_label = QLabel(recipe.name)
         name_label.setStyleSheet(f"""
-            font-size: 14px;
-            font-weight: bold;
+            QLabel {{
+                font-size: 16px;
+                font-weight: bold;
+                color: {COLORS['text']};
+            }}
         """)
-        layout.addWidget(name_label)
+        name_layout.addWidget(name_label)
+        
+        name_layout.addStretch()
+        
+        score_label = QLabel(f"⭐ {recipe.score}分")
+        score_label.setStyleSheet(f"""
+            QLabel {{
+                font-size: 13px;
+                font-weight: bold;
+                color: {COLORS['warning']};
+                background-color: {COLORS['bg_light']};
+                padding: 4px 10px;
+                border-radius: 6px;
+            }}
+        """)
+        name_layout.addWidget(score_label)
+        
+        layout.addLayout(name_layout)
         
         desc_label = QLabel(recipe.description)
         desc_label.setStyleSheet(f"""
-            font-size: 11px;
-            color: {COLORS['text_dim']};
+            QLabel {{
+                font-size: 12px;
+                color: {COLORS['text_dim']};
+            }}
         """)
         desc_label.setWordWrap(True)
         layout.addWidget(desc_label)
         
-        ingredients_text = "需要: "
+        ingredients_text = "📝 配方: "
         ingredients_list = []
         for ing_id, count in recipe.ingredients.items():
             ing = self.game_manager.get_ingredient(ing_id)
             if ing:
-                ingredients_list.append(f"{ing.name} x{count}")
-        ingredients_text += ", ".join(ingredients_list)
+                ingredients_list.append(f"{ing.name} ×{count}")
+        ingredients_text += "  +  ".join(ingredients_list)
         
         ingredients_label = QLabel(ingredients_text)
         ingredients_label.setStyleSheet(f"""
-            font-size: 11px;
-            color: {COLORS['warning']};
+            QLabel {{
+                font-size: 12px;
+                color: {COLORS['accent_light']};
+                background-color: {COLORS['bg_light']};
+                padding: 8px 12px;
+                border-radius: 8px;
+            }}
         """)
+        ingredients_label.setWordWrap(True)
         layout.addWidget(ingredients_label)
-        
-        score_label = QLabel(f"分数: {recipe.score}")
-        score_label.setStyleSheet(f"""
-            font-size: 11px;
-            color: {COLORS['success']};
-        """)
-        layout.addWidget(score_label)
         
         return frame
     
@@ -590,12 +754,12 @@ class MainWindow(QMainWindow):
     def _update_game_state(self):
         game_state = self.game_manager.get_game_state()
         
-        self.score_label.setText(f"分数: {game_state['score']}")
-        self.perfumes_label.setText(f"香水: {game_state['perfumes_made']}")
+        self.score_label.setText(str(game_state['score']))
+        self.perfumes_label.setText(str(game_state['perfumes_made']))
         
         unlocked_count = len(game_state['unlocked_customers'])
         total_customers = len(self.game_manager.get_all_customers())
-        self.customers_label.setText(f"顾客: {unlocked_count}/{total_customers}")
+        self.customers_label.setText(f"{unlocked_count}/{total_customers}")
         
         current_ingredients = self.game_manager.get_mixing_ingredients()
         if current_ingredients:
@@ -603,9 +767,9 @@ class MainWindow(QMainWindow):
             for ing_id, count in current_ingredients.items():
                 ing = self.game_manager.get_ingredient(ing_id)
                 if ing:
-                    ingredients_list.append(f"{ing.name} x{count}")
-            self.preview_ingredients.setText(f"当前香料: {', '.join(ingredients_list)}")
-            self.preview_hint.setText("点击「调配香水」按钮制作香水")
+                    ingredients_list.append(f"{ing.name} ×{count}")
+            self.preview_ingredients.setText(f"当前香料: {',  '.join(ingredients_list)}")
+            self.preview_hint.setText("点击「调配香水」按钮创造你的香氛 ✨")
             self.mix_btn.setEnabled(True)
         else:
             self.preview_ingredients.setText("当前香料: 无")
